@@ -1,0 +1,163 @@
+const form= document.getElementById("form");
+const username = document.getElementById("username");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const Cpassword = document.getElementById("conform password");
+
+form.addEventListener('submit', e=>{
+    e.preventDefault();
+
+    validateInputes();
+});
+
+const validateInputes = ()=>{
+    const usernameValue = username.value.trim();
+    const emailValue = email.value.trim();
+    const passwordValue = password.value.trim();
+    const CpasswordValue = Cpassword.value.trim();
+
+    if(usernameValue === ''){
+        setError(username,'username is required');
+    }
+    else{
+        setSuccess(username);
+    }
+
+    if(emailValue === '') {
+        setError(email, 'Email is required');
+    } else if (!isValidEmail(emailValue)) {
+        setError(email, 'Provide a valid email address');
+    } else {
+        setSuccess(email);
+    }
+};
+
+const setError = (element,message) =>{
+    const inputControl = element.ParentElement;
+    const errorDisplay = inputControl.querySelector('.error');
+    errorDisplay.innerText = message;
+
+    inputControl.classList.add('error');
+    inputControl.classList.remove('success');
+}
+
+const setSuccess = element =>{
+    const inputControl = element.ParentElement;
+    const errorDisplay = inputControl.querySelector('.error');
+
+    errorDisplay.innerText='';
+    inputControl.classList.add('success');
+    inputControl.classList.remove('error');
+}
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form validation</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <form class="form" id="form">
+            <h1>Resistration From</h1>
+            <div class="form-control">
+                <label>Udername:</label>
+                <input type="text" name="" id="username"/>
+                <span class="error"></span>
+            </div>
+            <div class="form-control">
+                <label>Email:</label>
+                <input type="text" name="" id="email"/>
+                <span class="error"></span>
+            </div>
+            <div class="form-control">
+                <label>Password:</label>
+                <input type="text" name="" id="password"/>
+                <span class="error"></span>
+            </div>
+            <div class="form-control">
+                <label>Confirm Password:</label>
+                <input type="text" name="" id="conform password"/>
+                <span class="error"></span>
+            </div>
+            <input type="submit" id="btn" value="submit" name=""/>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: orange;
+}
+#form{
+    width: 500px;
+    margin: 20vh auto 0 auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+h1{
+    border-bottom: 1px solid black;
+    margin-bottom: 20px;
+    text-align: center;
+}
+.form-control{
+    display: flex;
+    flex-direction: column;
+}
+
+.form-control input{
+    border: 2px solid #f0f0f0;
+    border-radius: 4px;
+    display: block;
+    font-size: 12px;
+    padding: 10px;
+    width: 100%;
+}
+
+#form #btn{
+    padding: 10px;
+    margin-top: 10px;
+    width: 100%;
+    color: white;
+    background-color: rgb(41, 57, 194);
+    border: none;
+    border-radius: 4px;
+}
+
+.form-control .error{
+    color: #ff3860;
+    font-size: 9px;
+    height: 13px;
+    margin: 10px;
+}
+
+.form-control .success input{
+    border-color: green;
+}
+
+.form-control .error input{
+    border-color: red;
+}
